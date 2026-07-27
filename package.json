@@ -1,0 +1,24 @@
+{
+  "name": "cauce-kiosko",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Aplicación interactiva para kiosko táctil del proyecto CAUCE — Universidad de Caldas.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@types/stats.js": "^0.17.3",
+    "@types/three": "^0.169.0",
+    "lil-gui": "^0.19.2",
+    "stats.js": "^0.17.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}

@@ -1,0 +1,77 @@
+/* ===========================================================================
+   CAUCE Kiosko — estilos del shell
+   Reset agresivo + bloqueo de gestos del navegador para el kiosko táctil.
+   =========================================================================== */
+
+/* --- Reset --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Tipografías ---
+   Auto-hospedadas (subset latin) para que el kiosko funcione sin red.
+   Solo se incluye el weight 300 (light), el único que usa la experiencia
+   Cauce Generativo (palabras flotantes y texto de attract).
+   El display "Special Gothic Expanded One" aún no se usa; se agregará su
+   archivo cuando alguna experiencia lo necesite. */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/SpaceGrotesk-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/PlusJakartaSans-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Documento a pantalla completa --- */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d3d3d; /* teal oscuro de CAUCE */
+  color: #faf6db;
+
+  /* Sin selección de texto ni resaltado de toque */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  /* El touch no debe disparar scroll/zoom/pan del navegador */
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* --- Cursor ---
+   En producción se oculta el cursor (kiosko táctil sin mouse visible).
+   En desarrollo permanece visible para facilitar el trabajo.
+   El body recibe la clase `prod` desde App.ts cuando NO estamos en DEV. */
+body.prod,
+body.prod * {
+  cursor: none;
+}
