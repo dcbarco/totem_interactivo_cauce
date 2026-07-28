@@ -3,6 +3,7 @@ node_modules/
 
 # Build
 dist/
+output/
 
 # Logs
 *.log
@@ -19,3 +20,6 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
+
+# Vercel
+.vercel
