@@ -89,7 +89,7 @@ export const VORTICE = {
 
   // --- Bloom ---
   ENABLE_BLOOM: true,
-  bloomStrength: 0.85,
+  bloomStrength: 0.6,
   bloomRadius: 0.5,
   bloomThreshold: 0.15,
   bloomResolutionScale: 0.5,
